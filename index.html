@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COMPL Portfolio | AI-Powered Full-Stack Development</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #050505;
+      --surface: #0f0f0f;
+      --surface-2: #161616;
+      --surface-hover: #1c1c1c;
+      --border: #1e1e1e;
+      --border-light: #2a2a2a;
+      --text: #f0f0f0;
+      --text-muted: #777;
+      --text-dim: #555;
+      --accent: #6366f1;
+      --accent-light: #818cf8;
+      --cyan: #06b6d4;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --violet: #8b5cf6;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans KR', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ─── CUSTOM CURSOR GLOW ─── */
+    #cursor-glow {
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle, rgba(99,102,241,0.06) 0%, transparent 70%);
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s;
+    }
+
+    /* ─── GRID BACKGROUND ─── */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0.875rem 2rem;
+      backdrop-filter: blur(24px) saturate(1.2);
+      background: rgba(5, 5, 5, 0.7);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+    }
+    header.scrolled { padding: 0.625rem 2rem; background: rgba(5,5,5,0.9); }
+    .header-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo {
+      font-size: 1.2rem; font-weight: 800; letter-spacing: 0.1em;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted); text-decoration: none;
+      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.04em;
+      text-transform: uppercase; transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 1px; background: var(--accent); transform: scaleX(0);
+      transition: transform 0.3s; transform-origin: right;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 10rem 2rem 6rem;
+      overflow: hidden;
+    }
+
+    /* Animated orbs */
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(80px);
+      animation: float 20s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .orb-1 {
+      width: 500px; height: 500px;
+      background: rgba(99,102,241,0.12);
+      top: 10%; left: -10%;
+      animation-delay: 0s;
+    }
+    .orb-2 {
+      width: 400px; height: 400px;
+      background: rgba(139,92,246,0.08);
+      top: 40%; right: -5%;
+      animation-delay: -7s;
+    }
+    .orb-3 {
+      width: 300px; height: 300px;
+      background: rgba(6,182,212,0.08);
+      bottom: 10%; left: 30%;
+      animation-delay: -14s;
+    }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(30px, -40px) scale(1.05); }
+      50% { transform: translate(-20px, 20px) scale(0.95); }
+      75% { transform: translate(40px, 30px) scale(1.02); }
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 920px; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.625rem;
+      padding: 0.5rem 1.25rem; border-radius: 100px;
+      border: 1px solid var(--border-light); background: rgba(15,15,15,0.8);
+      font-size: 0.75rem; color: var(--text-muted); margin-bottom: 2.5rem;
+      backdrop-filter: blur(10px);
+    }
+    .hero-badge .pulse {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--emerald); position: relative;
+    }
+    .hero-badge .pulse::after {
+      content: ''; position: absolute; inset: -3px;
+      border-radius: 50%; border: 1px solid var(--emerald);
+      animation: ping 2s cubic-bezier(0,0,0.2,1) infinite;
+    }
+    @keyframes ping {
+      75%, 100% { transform: scale(2.5); opacity: 0; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.75rem, 6.5vw, 5rem); font-weight: 900;
+      letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 1.75rem;
+    }
+    .hero h1 .line-2 {
+      background: linear-gradient(135deg, #6366f1 0%, #a855f7 40%, #06b6d4 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      background-size: 200% 200%;
+      animation: gradient-shift 6s ease-in-out infinite;
+    }
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .hero-sub {
+      font-size: 1.05rem; color: var(--text-muted);
+      max-width: 580px; margin: 0 auto 3rem; line-height: 1.8;
+    }
+    .hero-sub strong { color: var(--text); font-weight: 600; }
+
+    /* Animated counter stats */
+    .hero-metrics {
+      display: flex; justify-content: center; gap: 1px; margin-top: 3.5rem;
+      background: var(--border); border-radius: 16px; overflow: hidden;
+    }
+    .metric {
+      flex: 1; padding: 1.5rem 1rem;
+      background: var(--surface); text-align: center;
+      transition: background 0.3s;
+    }
+    .metric:hover { background: var(--surface-2); }
+    .metric:first-child { border-radius: 16px 0 0 16px; }
+    .metric:last-child { border-radius: 0 16px 16px 0; }
+    .metric-value {
+      font-size: 1.75rem; font-weight: 800; font-family: 'JetBrains Mono', monospace;
+      letter-spacing: -0.02em;
+    }
+    .metric-value[data-color="violet"] { color: var(--violet); }
+    .metric-value[data-color="cyan"] { color: var(--cyan); }
+    .metric-value[data-color="emerald"] { color: var(--emerald); }
+    .metric-value[data-color="amber"] { color: var(--amber); }
+    .metric-value[data-color="rose"] { color: var(--rose); }
+    .metric-value[data-color="accent"] { color: var(--accent); }
+    .metric-label {
+      font-size: 0.7rem; color: var(--text-dim); margin-top: 0.25rem;
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+
+    /* ─── SECTIONS ─── */
+    section { position: relative; z-index: 1; padding: 7rem 2rem; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-header .label {
+      font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.12em; color: var(--accent-light); margin-bottom: 0.75rem;
+    }
+    .section-header h2 {
+      font-size: 2.5rem; font-weight: 800; letter-spacing: -0.03em;
+    }
+    .section-header p {
+      color: var(--text-muted); max-width: 520px; margin: 1rem auto 0;
+      font-size: 0.95rem;
+    }
+
+    /* ─── FILTER ─── */
+    .filter-bar {
+      display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .filter-btn {
+      padding: 0.5rem 1.25rem; border-radius: 100px;
+      border: 1px solid var(--border); background: transparent;
+      color: var(--text-muted); font-size: 0.75rem; font-weight: 500;
+      cursor: pointer; transition: all 0.3s; font-family: inherit;
+      letter-spacing: 0.02em;
+    }
+    .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+    .filter-btn.active {
+      background: var(--accent); border-color: var(--accent); color: white;
+      box-shadow: 0 0 20px rgba(99,102,241,0.2);
+    }
+
+    /* ─── PROJECTS GRID ─── */
+    .projects-container { max-width: 1280px; margin: 0 auto; }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      position: relative; border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none; color: inherit; display: block;
+    }
+    .project-card.hidden {
+      display: none;
+    }
+    .project-card::before {
+      content: ''; position: absolute; inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(99,102,241,0.05) 0%, transparent 50%);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .project-card:hover {
+      border-color: rgba(99,102,241,0.25);
+      transform: translateY(-6px);
+      box-shadow: 0 24px 80px rgba(99,102,241,0.08), 0 0 0 1px rgba(99,102,241,0.1);
+    }
+    .project-card:hover::before { opacity: 1; }
+
+    .project-thumb {
+      position: relative; width: 100%; aspect-ratio: 16 / 10;
+      overflow: hidden; background: var(--surface-2);
+    }
+    .project-thumb img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top;
+      transition: transform 0.7s cubic-bezier(0.4,0,0.2,1);
+    }
+    .project-card:hover .project-thumb img { transform: scale(1.06); }
+
+    .thumb-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 40%, transparent 100%);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .project-card:hover .thumb-overlay { opacity: 1; }
+
+    .visit-btn {
+      position: absolute; bottom: 1rem; right: 1rem;
+      padding: 0.5rem 1.25rem; border-radius: 10px;
+      background: rgba(99,102,241,0.9); backdrop-filter: blur(10px);
+      color: white; font-size: 0.75rem; font-weight: 600;
+      opacity: 0; transform: translateY(10px);
+      transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+      letter-spacing: 0.02em;
+    }
+    .project-card:hover .visit-btn { opacity: 1; transform: translateY(0); }
+
+    /* Icon placeholder for non-link projects */
+    .project-icon-area {
+      width: 100%; aspect-ratio: 16 / 10;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .icon-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--surface-2) 0%, #0d0d1a 100%);
+    }
+    .icon-pattern {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image:
+        radial-gradient(circle at 25% 25%, white 1px, transparent 1px),
+        radial-gradient(circle at 75% 75%, white 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+    .icon-main {
+      position: relative; z-index: 1;
+      width: 72px; height: 72px; border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      border: 1px solid rgba(255,255,255,0.06);
+      backdrop-filter: blur(10px);
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+    .project-card:hover .icon-main {
+      transform: scale(1.1);
+      box-shadow: 0 0 40px rgba(99,102,241,0.15);
+    }
+    .icon-main.violet { background: rgba(139,92,246,0.12); }
+    .icon-main.cyan { background: rgba(6,182,212,0.12); }
+    .icon-main.rose { background: rgba(244,63,94,0.12); }
+    .icon-main.emerald { background: rgba(16,185,129,0.12); }
+    .icon-main.amber { background: rgba(245,158,11,0.12); }
+    .icon-main.accent { background: rgba(99,102,241,0.12); }
+
+    .project-info { padding: 1.25rem 1.5rem 1.5rem; position: relative; }
+    .project-category {
+      font-size: 0.65rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--accent-light); margin-bottom: 0.5rem;
+    }
+    .project-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; line-height: 1.3; }
+    .project-desc {
+      font-size: 0.825rem; color: var(--text-muted); line-height: 1.55;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .project-tags { display: flex; gap: 0.375rem; flex-wrap: wrap; margin-top: 0.875rem; }
+    .tag {
+      font-size: 0.65rem; padding: 0.2rem 0.5rem; border-radius: 6px;
+      background: rgba(99,102,241,0.08); color: var(--accent-light);
+      border: 1px solid rgba(99,102,241,0.1);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .project-stats {
+      display: flex; gap: 1.25rem; margin-top: 1rem; padding-top: 0.875rem;
+      border-top: 1px solid var(--border);
+    }
+    .project-stat {
+      font-size: 0.7rem; color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .project-stat strong { color: var(--text); font-weight: 700; }
+
+    /* ─── TECH STACK ─── */
+    .tech-container { max-width: 1100px; margin: 0 auto; }
+    .tech-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+      background: var(--border); border-radius: 20px; overflow: hidden;
+    }
+    .tech-cell {
+      padding: 2rem 1.5rem; background: var(--surface);
+      transition: background 0.3s;
+      position: relative;
+    }
+    .tech-cell:hover { background: var(--surface-2); }
+    .tech-cell h4 {
+      font-size: 0.65rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.1em; margin-bottom: 0.875rem;
+    }
+    .tech-cell h4.c-violet { color: var(--violet); }
+    .tech-cell h4.c-cyan { color: var(--cyan); }
+    .tech-cell h4.c-emerald { color: var(--emerald); }
+    .tech-cell h4.c-amber { color: var(--amber); }
+    .tech-cell h4.c-rose { color: var(--rose); }
+    .tech-cell h4.c-accent { color: var(--accent-light); }
+    .tech-cell p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* ─── TIMELINE ─── */
+    .timeline-container { max-width: 800px; margin: 0 auto; }
+    .tl-item {
+      display: grid; grid-template-columns: 100px 40px 1fr; gap: 0;
+      align-items: start; min-height: 100px;
+    }
+    .tl-year {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+      font-weight: 700; color: var(--accent-light); padding-top: 0.2rem;
+      text-align: right; padding-right: 1rem;
+    }
+    .tl-line {
+      display: flex; flex-direction: column; align-items: center;
+      position: relative; height: 100%;
+    }
+    .tl-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent);
+      margin-top: 0.35rem; z-index: 1;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .tl-item:hover .tl-dot {
+      transform: scale(1.4);
+      box-shadow: 0 0 0 3px var(--accent), 0 0 20px rgba(99,102,241,0.3);
+    }
+    .tl-connector {
+      width: 1px; flex: 1; background: var(--border-light); margin-top: 4px;
+    }
+    .tl-content { padding: 0 0 2.5rem 1rem; }
+    .tl-content h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.375rem; }
+    .tl-content p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ─── PROCESS ─── */
+    .process-container { max-width: 1000px; margin: 0 auto; }
+    .process-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+    }
+    .process-card {
+      padding: 2.5rem 2rem; border-radius: 20px;
+      border: 1px solid var(--border); background: var(--surface);
+      transition: all 0.4s; position: relative; overflow: hidden;
+    }
+    .process-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: linear-gradient(90deg, var(--accent), var(--violet));
+      transform: scaleX(0); transform-origin: left; transition: transform 0.5s;
+    }
+    .process-card:hover { border-color: rgba(99,102,241,0.2); }
+    .process-card:hover::before { transform: scaleX(1); }
+    .process-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2.5rem; font-weight: 800; color: var(--border-light);
+      margin-bottom: 1rem; line-height: 1;
+    }
+    .process-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.625rem; }
+    .process-card p { font-size: 0.825rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative; z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 4rem 2rem 3rem; text-align: center;
+    }
+    .footer-inner { max-width: 1280px; margin: 0 auto; }
+    .footer-logo {
+      font-size: 1.5rem; font-weight: 800; letter-spacing: 0.08em;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 1.25rem;
+    }
+    .footer-text { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.375rem; }
+    .footer-links {
+      display: flex; justify-content: center; gap: 2rem;
+      margin-top: 1.5rem; flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--text-dim); text-decoration: none; font-size: 0.8rem;
+      transition: color 0.3s; position: relative;
+    }
+    .footer-links a:hover { color: var(--accent-light); }
+    .footer-divider {
+      height: 1px; background: var(--border); margin: 2rem auto;
+      max-width: 200px;
+    }
+    .footer-copy { font-size: 0.7rem; color: var(--text-dim); }
+    .footer-copy span {
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      font-weight: 600;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.9s cubic-bezier(0.4,0,0.2,1), transform 0.9s cubic-bezier(0.4,0,0.2,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.05s; }
+    .d2 { transition-delay: 0.1s; }
+    .d3 { transition-delay: 0.15s; }
+    .d4 { transition-delay: 0.2s; }
+    .d5 { transition-delay: 0.25s; }
+    .d6 { transition-delay: 0.3s; }
+    .d7 { transition-delay: 0.35s; }
+    .d8 { transition-delay: 0.4s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .tech-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-metrics { flex-wrap: wrap; border-radius: 12px; }
+      .metric { min-width: 33.33%; }
+      .metric:first-child { border-radius: 12px 0 0 0; }
+      .metric:nth-child(3) { border-radius: 0 12px 0 0; }
+      .metric:nth-child(4) { border-radius: 0 0 0 12px; }
+      .metric:last-child { border-radius: 0 0 12px 0; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .tech-grid { grid-template-columns: 1fr 1fr; }
+      .hero h1 { font-size: 2.5rem; }
+      .tl-item { grid-template-columns: 70px 30px 1fr; }
+      .filter-btn { padding: 0.375rem 0.75rem; font-size: 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cursor-glow"></div>
+  <div class="grid-bg"></div>
+
+  <!-- HEADER -->
+  <header id="header">
+    <div class="header-inner">
+      <div class="logo">COMPL</div>
+      <ul class="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#tech">Stack</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="pulse"></span>
+        Full-Stack Developer &middot; AI Engineer
+      </div>
+      <h1>
+        Build Ideas Into<br />
+        <span class="line-2">Production Reality.</span>
+      </h1>
+      <p class="hero-sub">
+        AI + Code. 기획부터 배포까지, <strong>162</strong>개 레포지토리와 <strong>15</strong>개 프로덕션 프로젝트.<br />
+        <strong>14</strong>개 언어, <strong>7+</strong> 실서비스 운영 경험.
+      </p>
+      <div class="hero-metrics">
+        <div class="metric">
+          <div class="metric-value" data-color="violet" data-target="15">0</div>
+          <div class="metric-label">Projects</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value" data-color="cyan" data-target="162">0</div>
+          <div class="metric-label">Repositories</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value" data-color="emerald" data-target="15">0</div>
+          <div class="metric-label">Flutter Apps</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value" data-color="amber" data-target="14">0</div>
+          <div class="metric-label">Languages</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value" data-color="rose" data-target="3">0</div>
+          <div class="metric-label">Years+</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value" data-color="accent" data-target="7">0</div>
+          <div class="metric-label">Live Services</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-header">
+      <div class="label reveal">Featured Work</div>
+      <h2 class="reveal d1">Projects</h2>
+      <p class="reveal d2">B2B SaaS, AI/ML, FinTech, Mobile &mdash; 다양한 도메인의 프로덕션 프로젝트</p>
+    </div>
+
+    <div class="filter-bar reveal d3">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="saas">B2B SaaS</button>
+      <button class="filter-btn" data-filter="ai">AI / ML</button>
+      <button class="filter-btn" data-filter="web">Web</button>
+      <button class="filter-btn" data-filter="mobile">Mobile</button>
+      <button class="filter-btn" data-filter="fintech">FinTech</button>
+      <button class="filter-btn" data-filter="tool">Tool</button>
+    </div>
+
+    <div class="projects-container">
+      <div class="projects-grid">
+
+        <!-- 1. COMPL -->
+        <div class="project-card reveal d1" data-category="saas ai">
+          <div class="project-icon-area">
+            <div class="icon-bg"></div><div class="icon-pattern"></div>
+            <div class="icon-main violet">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/><circle cx="7" cy="7" r="1" fill="#8b5cf6"/><circle cx="10" cy="7" r="1" fill="#8b5cf6"/></svg>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">Medical Marketing / B2B SaaS</div>
+            <div class="project-name">COMPL &mdash; 병원 마케팅 자동화 B2B SaaS</div>
+            <div class="project-desc">MSA 7개 서비스 풀스택. 강남언니/바비톡/성예사 자동화, AI 리뷰/이미지 생성, SNS 5개 플랫폼 자동 업로드, ComfyUI RunPod 서버리스.</div>
+            <div class="project-tags">
+              <span class="tag">Next.js</span><span class="tag">Flutter</span><span class="tag">ComfyUI</span><span class="tag">RunPod</span><span class="tag">MongoDB</span><span class="tag">MSA</span>
+            </div>
+            <div class="project-stats">
+              <div class="project-stat"><strong>500+</strong> Files</div>
+              <div class="project-stat"><strong>100+</strong> APIs</div>
+              <div class="project-stat"><strong>15</strong> Repos</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. MedTranslate -->
+        <a class="project-card reveal d2" href="https://traslate-one.vercel.app" target="_blank" rel="noopener" data-category="ai web tool">
+          <div class="project-thumb">
+            <img src="screenshots/01-traslate.png" alt="MedTranslate" loading="lazy" />
+            <div class="thumb-overlay"></div>
+            <span class="visit-btn">Visit Site &rarr;</span>
+          </div>
+          <div class="project-info">
+            <div class="project-category">AI / Healthcare</div>
+            <div class="project-name">MedTranslate &mdash; AI 실시간 의료 통역</div>
+            <div class="project-desc">실시간 AI 의료 통역 시스템. 다국어 의료 상담 전문 번역 솔루션. 음성 인식, 실시간 번역, 의학 용어 DB 연동.</div>
+            <div class="project-tags">
+              <span class="tag">Next.js</span><span class="tag">AI</span><span class="tag">Whisper</span><span class="tag">Real-time</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 3. Captureform -->
+        <a class="project-card reveal d3" href="https://captureform.vercel.app" target="_blank" rel="noopener" data-category="tool web">
+          <div class="project-thumb">
+            <img src="screenshots/02-captureform.png" alt="Captureform" loading="lazy" />
+            <div class="thumb-overlay"></div>
+            <span class="visit-btn">Visit Site &rarr;</span>
+          </div>
+          <div class="project-info">
+            <div class="project-category">Desktop App / Tool</div>
+            <div class="project-name">Captureform &mdash; 올인원 캡처 프로그램</div>
+            <div class="project-desc">화면 캡처, OCR 텍스트 추출, GIF/MP4 녹화, 클립보드 히스토리. 올인원 데스크톱 캡처 도구.</div>
+            <div class="project-tags">
+              <span class="tag">Electron</span><span class="tag">OCR</span><span class="tag">Screen Capture</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 4. 종토넷 -->
+        <div class="project-card reveal d4" data-category="fintech web">
+          <div class="project-icon-area">
+            <div class="icon-bg"></div><div class="icon-pattern"></div>
+            <div class="icon-main emerald">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.5"><polyline points="4,18 8,14 12,16 16,10 20,12"/><line x1="4" y1="20" x2="20" y2="20"/></svg>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">FinTech / Community</div>
+            <div class="project-name">종토넷 &mdash; 주식/투자 커뮤니티</div>
+            <div class="project-desc">Next.js 15 BFF + Python 스크래퍼 + Socket.IO 실시간 채팅. 종목별 토론방, 실시간 차트, AI 대화 생성. C# 레거시에서 풀 리아키텍처링.</div>
+            <div class="project-tags">
+              <span class="tag">Next.js 15</span><span class="tag">Socket.IO</span><span class="tag">Python</span><span class="tag">Docker</span>
+            </div>
+            <div class="project-stats">
+              <div class="project-stat"><strong>350+</strong> Files</div>
+              <div class="project-stat"><strong>60+</strong> Tests</div>
+              <div class="project-stat"><strong>7</strong> Repos</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. 네이버 AI 에이전트 -->
+        <div class="project-card reveal d5" data-category="ai saas">
+          <div class="project-icon-area">
+            <div class="icon-bg"></div><div class="icon-pattern"></div>
+            <div class="icon-main accent">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.5"><circle cx="12" cy="10" r="4"/><path d="M8 18c0-2.2 1.8-4 4-4s4 1.8 4 4"/><circle cx="5" cy="16" r="2.5" opacity="0.5"/><circle cx="19" cy="16" r="2.5" opacity="0.5"/></svg>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">AI Agent / Automation</div>
+            <div class="project-name">네이버 생성형 AI 에이전트 생태계</div>
+            <div class="project-desc">LangChain Generative Agent. 네이버/바비톡/강남언니/성예사 4개 플랫폼 자율 활동. PyPI+NPM 패키지 배포. 물리 디바이스 병렬 자동화.</div>
+            <div class="project-tags">
+              <span class="tag">LangChain</span><span class="tag">ChromaDB</span><span class="tag">Playwright</span><span class="tag">PyPI</span>
+            </div>
+            <div class="project-stats">
+              <div class="project-stat"><strong>20</strong> Repos</div>
+              <div class="project-stat"><strong>200+</strong> Modules</div>
+              <div class="project-stat"><strong>4</strong> Platforms</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. PH PropertyVal -->
+        <div class="project-card reveal d6" data-category="ai web">
+          <div class="project-icon-area">
+            <div class="icon-bg"></div><div class="icon-pattern"></div>
+            <div class="icon-main cyan">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="1.5"><rect x="4" y="8" width="8" height="12" rx="1"/><rect x="12" y="11" width="8" height="9" rx="1"/><path d="M8 8l-2-4h6l-2 4"/></svg>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">Real Estate / GIS / AI</div>
+            <div class="project-name">PH PropertyVal &mdash; 부동산 AI 감정평가</div>
+            <div class="project-desc">필리핀 5개 소스 + PostGIS 공간분석 + LightGBM AI 감정평가. 한국 7개 부동산 유형 실거래가 자동수집. 위온어스 SaaS.</div>
+            <div class="project-tags">
+              <span class="tag">NestJS</span><span class="tag">PostGIS</span><span class="tag">LightGBM</span><span class="tag">Vue.js</span>
+            </div>
+            <div class="project-stats">
+              <div class="project-stat"><strong>17K+</strong> Regions</div>
+              <div class="project-stat"><strong>80+</strong> AI Modules</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Picute -->
+        <div class="project-card reveal d7" data-category="saas ai mobile">
+          <div class="project-icon-area">
+            <div class="icon-bg"></div><div class="icon-pattern"></div>
+            <div class="icon-main rose">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="1.5"><rect x="6" y="3" width="12" height="18" rx="2"/><rect x="8" y="6" width="8" height="5" rx="1"/><polygon points="11,7.5 13.5,9 11,10.5" fill="#f43f5e" opacity="0.4"/></svg>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">Media / SaaS</div>
+            <div class="project-name">Picute &mdash; AI 숏폼 미디어 SaaS</div>
+            <div class="project-desc">영상 &rarr; AI 자동 전사/번역/자막 &rarr; 숏폼 클립 렌더링. Gemini+Soniox 이중전사, Stripe 구독, 9개 언어 i18n.</div>
+            <div class="project-tags">
+              <span class="tag">Next.js 15</span><span class="tag">Flutter</span><span class="tag">Gemini</span><span class="tag">FFmpeg</span><span class="tag">Stripe</span>
+            </div>
+            <div class="project-stats">
+              <div class="project-stat"><strong>200+</strong> Files</div>
+              <div class="project-stat"><strong>6</strong> Workers</div>
+              <div class="project-stat"><strong>5</strong> Repos</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. 퀀트 트레이딩 -->
+        <div class="project-card reveal d8" data-category="fintech ai">
+          <div class="project-icon-area">
+            <div class="icon-bg"></div><div class="icon-pattern"></div>
+            <div class="icon-main amber">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.5"><rect x="4" y="14" width="3" height="6" rx="0.5"/><rect x="8" y="10" width="3" height="10" rx="0.5"/><rect x="12" y="6" width="3" height="14" rx="0.5"/><rect x="16" y="12" width="3" height="8" rx="0.5"/><polyline points="5,12 9.5,8 13.5,4 17.5,10" stroke-width="1.5" fill="none"/></svg>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">FinTech / Quant</div>
+            <div class="project-name">퀀트 트레이딩 + 스포츠 베팅</div>
+            <div class="project-desc">바이낸스 선물 + 업비트 현물 ML 자동매매. LightGBM+Optuna 7단계 파이프라인. 4종목 스포츠 베팅. systemd 프로덕션.</div>
+            <div class="project-tags">
+              <span class="tag">LightGBM</span><span class="tag">Optuna</span><span class="tag">Binance</span><span class="tag">SHAP</span>
+            </div>
+            <div class="project-stats">
+              <div class="project-stat"><strong>7</strong> Pipeline</div>
+              <div class="project-stat"><strong>30+</strong> Tests</div>
+              <div class="project-stat"><strong>8</strong> Repos</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. AI Image App -->
+        <div class="project-card reveal d1" data-category="mobile ai">
+          <div class="project-icon-area">
+            <div class="icon-bg"></div><div class="icon-pattern"></div>
+            <div class="icon-main amber">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2.5"/><path d="M3 17l6-5 4 3 4-3 4 5"/></svg>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">Mobile App / AI SaaS</div>
+            <div class="project-name">AI 이미지 앱 시리즈 + GeneralAB.ai</div>
+            <div class="project-desc">Flutter AI 앱 5종 (지브리, 아기얼굴, AI편집, 디블러, 업스케일러) + GeneralAB.ai SaaS. Clean Architecture + Riverpod.</div>
+            <div class="project-tags">
+              <span class="tag">Flutter</span><span class="tag">RunPod</span><span class="tag">ComfyUI</span><span class="tag">Firebase</span>
+            </div>
+            <div class="project-stats">
+              <div class="project-stat"><strong>5</strong> Apps</div>
+              <div class="project-stat"><strong>10</strong> Lang i18n</div>
+              <div class="project-stat"><strong>12</strong> Repos</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10. 의료 IT CRM -->
+        <div class="project-card reveal d2" data-category="saas web">
+          <div class="project-icon-area">
+            <div class="icon-bg"></div><div class="icon-pattern"></div>
+            <div class="icon-main cyan">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="1.5"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M12 9v6M9 12h6" stroke-width="2"/></svg>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">Medical / B2B SaaS</div>
+            <div class="project-name">의료 IT 시스템 &mdash; 클리닉 CRM</div>
+            <div class="project-desc">멀티테넌시 클리닉 CRM (Turborepo). BestPay POS, CTI 전화연동, 카카오 알림톡. 성형외과 홈페이지 2개, 병원 녹음 PC.</div>
+            <div class="project-tags">
+              <span class="tag">NestJS</span><span class="tag">Prisma</span><span class="tag">PostgreSQL</span><span class="tag">Whisper</span>
+            </div>
+            <div class="project-stats">
+              <div class="project-stat"><strong>20+</strong> Modules</div>
+              <div class="project-stat"><strong>30+</strong> Pages</div>
+              <div class="project-stat"><strong>9</strong> Repos</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11. 엄나구모 -->
+        <a class="project-card reveal d3" href="https://umnagumo-nextjs-psi.vercel.app" target="_blank" rel="noopener" data-category="web saas">
+          <div class="project-thumb">
+            <img src="screenshots/03-umnagumo.png" alt="엄나구모 성형외과" loading="lazy" />
+            <div class="thumb-overlay"></div>
+            <span class="visit-btn">Visit Site &rarr;</span>
+          </div>
+          <div class="project-info">
+            <div class="project-category">Medical / Branding</div>
+            <div class="project-name">엄나구모 성형외과</div>
+            <div class="project-desc">강남 가슴성형 25년 전문 클리닉. Java/Spring 레거시 &rarr; Next.js 풀 리빌드. SEO 최적화.</div>
+            <div class="project-tags">
+              <span class="tag">Next.js</span><span class="tag">SEO</span><span class="tag">Branding</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 12. AI 가슴성형 컨설팅 -->
+        <a class="project-card reveal d4" href="https://umnaface2.vercel.app" target="_blank" rel="noopener" data-category="ai web">
+          <div class="project-thumb">
+            <img src="screenshots/04-umnaface2.png" alt="AI 가슴성형 컨설팅" loading="lazy" />
+            <div class="thumb-overlay"></div>
+            <span class="visit-btn">Visit Site &rarr;</span>
+          </div>
+          <div class="project-info">
+            <div class="project-category">AI / Medical Tech</div>
+            <div class="project-name">AI 가슴성형 컨설팅</div>
+            <div class="project-desc">AI 기반 가슴성형 시뮬레이션 & 수술 계획 컨설팅 스튜디오.</div>
+            <div class="project-tags">
+              <span class="tag">AI</span><span class="tag">Image Analysis</span><span class="tag">Medical</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 13. CallyAK -->
+        <a class="project-card reveal d5" href="https://callyak-71y7.vercel.app" target="_blank" rel="noopener" data-category="web tool">
+          <div class="project-icon-area">
+            <div class="icon-bg"></div><div class="icon-pattern"></div>
+            <div class="icon-main emerald">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.5"><path d="M12 5c-1.5 0-3 1.5-3 3v5h6v-5c0-1.5-1.5-3-3-3z"/><rect x="8" y="13" width="8" height="7" rx="2"/><line x1="12" y1="15" x2="12" y2="18"/></svg>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">Healthcare / Web Service</div>
+            <div class="project-name">CallyAK &mdash; 백신 관리 서비스</div>
+            <div class="project-desc">백신 접종 스케줄 관리 및 추적 웹 서비스. 직관적인 UI와 알림 시스템.</div>
+            <div class="project-tags">
+              <span class="tag">Next.js</span><span class="tag">Healthcare</span><span class="tag">Calendar</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 14. BOMFIT -->
+        <a class="project-card reveal d6" href="https://bomfitvip-2ohn.vercel.app" target="_blank" rel="noopener" data-category="web">
+          <div class="project-thumb">
+            <img src="screenshots/05-bomfitvip.png" alt="BOMFIT" loading="lazy" />
+            <div class="thumb-overlay"></div>
+            <span class="visit-btn">Visit Site &rarr;</span>
+          </div>
+          <div class="project-info">
+            <div class="project-category">E-Commerce / Brand</div>
+            <div class="project-name">BOMFIT</div>
+            <div class="project-desc">프리미엄 강황 커큐민 건강보조제 브랜드. 네이버 스마트스토어 연동.</div>
+            <div class="project-tags">
+              <span class="tag">Next.js</span><span class="tag">E-Commerce</span><span class="tag">Naver Store</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 15. Flutter Series -->
+        <div class="project-card reveal d7" data-category="mobile">
+          <div class="project-icon-area">
+            <div class="icon-bg"></div><div class="icon-pattern"></div>
+            <div class="icon-main cyan">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="1.5"><path d="M12 2l8 5v10l-8 5-8-5V7l8-5z"/><path d="M12 2v20M4 7l16 10M20 7L4 17" opacity="0.3"/></svg>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">Mobile / Utility</div>
+            <div class="project-name">Flutter 앱 시리즈 (15+ 종)</div>
+            <div class="project-desc">앱스토어 출시 앱 15+종. 이미지변환, 모자이크, 역거울, 멘탈관리, 노래방, 2D 슈팅게임. Riverpod + Freezed + Clean Architecture.</div>
+            <div class="project-tags">
+              <span class="tag">Flutter</span><span class="tag">Riverpod</span><span class="tag">Flame</span><span class="tag">AdMob</span>
+            </div>
+            <div class="project-stats">
+              <div class="project-stat"><strong>15+</strong> Apps</div>
+              <div class="project-stat"><strong>Clean Arch</strong></div>
+              <div class="project-stat"><strong>15</strong> Repos</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 16. NOH -->
+        <a class="project-card reveal d8" href="https://nohome-khaki.vercel.app" target="_blank" rel="noopener" data-category="web">
+          <div class="project-thumb">
+            <img src="screenshots/06-nohome.png" alt="NOH Plastic Surgery" loading="lazy" />
+            <div class="thumb-overlay"></div>
+            <span class="visit-btn">Visit Site &rarr;</span>
+          </div>
+          <div class="project-info">
+            <div class="project-category">Medical / Portfolio</div>
+            <div class="project-name">NOH Plastic Surgery</div>
+            <div class="project-desc">서울미즈병원 노승형과장 개인 브랜딩 포트폴리오.</div>
+            <div class="project-tags">
+              <span class="tag">Next.js</span><span class="tag">Personal Brand</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 17. Hotel Del Luna -->
+        <a class="project-card reveal d1" href="https://deluna-gnzy.vercel.app" target="_blank" rel="noopener" data-category="web">
+          <div class="project-thumb">
+            <img src="screenshots/07-deluna.png" alt="Hotel Del Luna" loading="lazy" />
+            <div class="thumb-overlay"></div>
+            <span class="visit-btn">Visit Site &rarr;</span>
+          </div>
+          <div class="project-info">
+            <div class="project-category">Hospitality / Luxury</div>
+            <div class="project-name">Hotel Del Luna</div>
+            <div class="project-desc">인천 부평 델루나 호텔. 럭셔리 브랜딩 & 예약 시스템.</div>
+            <div class="project-tags">
+              <span class="tag">Next.js</span><span class="tag">Reservation</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 18. 한국어 학습 -->
+        <div class="project-card reveal d2" data-category="web ai">
+          <div class="project-icon-area">
+            <div class="icon-bg"></div><div class="icon-pattern"></div>
+            <div class="icon-main violet">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.5"><rect x="5" y="4" width="14" height="16" rx="2"/><text x="8" y="14" fill="#8b5cf6" font-size="7" font-weight="bold" font-family="sans-serif">ㄱ</text></svg>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">Education / EdTech</div>
+            <div class="project-name">한국어 학습 + TOPIK 분석</div>
+            <div class="project-desc">밈/슬랭 기반 실전 한국어 학습. NestJS API + Remotion 쇼츠 자동렌더링 + TOPIK 자동채점 AI 분석.</div>
+            <div class="project-tags">
+              <span class="tag">NestJS</span><span class="tag">Remotion</span><span class="tag">Gemini</span><span class="tag">i18n</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 19. Whisper -->
+        <div class="project-card reveal d3" data-category="ai">
+          <div class="project-icon-area">
+            <div class="icon-bg"></div><div class="icon-pattern"></div>
+            <div class="icon-main violet">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.5"><rect x="10" y="4" width="4" height="10" rx="2"/><path d="M7 11c0 2.76 2.24 5 5 5s5-2.24 5-5"/><line x1="12" y1="16" x2="12" y2="20"/><line x1="9" y1="20" x2="15" y2="20"/></svg>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">AI / Speech</div>
+            <div class="project-name">Whisper 음성인식 시스템</div>
+            <div class="project-desc">Whisper 한국어 PEFT/LoRA 파인튜닝 + RunPod 서버리스 + 실시간 전사/화자분리 API.</div>
+            <div class="project-tags">
+              <span class="tag">Whisper</span><span class="tag">PEFT/LoRA</span><span class="tag">RunPod</span><span class="tag">NeMo</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section id="tech">
+    <div class="section-header">
+      <div class="label reveal">Expertise</div>
+      <h2 class="reveal d1">Tech Stack</h2>
+      <p class="reveal d2">14개 프로그래밍 언어, 폭넓은 기술 스펙트럼</p>
+    </div>
+    <div class="tech-container">
+      <div class="tech-grid reveal d3">
+        <div class="tech-cell">
+          <h4 class="c-violet">Languages</h4>
+          <p>Python, TypeScript, JavaScript, Dart, Java, Kotlin, C#, PHP, SQL, Shell, C++, Swift</p>
+        </div>
+        <div class="tech-cell">
+          <h4 class="c-cyan">Frontend</h4>
+          <p>Next.js 15, React, Vue.js 3, Tailwind CSS, Chakra UI, shadcn/ui, Three.js</p>
+        </div>
+        <div class="tech-cell">
+          <h4 class="c-emerald">Backend</h4>
+          <p>NestJS, FastAPI, Express, Spring Boot, ASP.NET, Celery</p>
+        </div>
+        <div class="tech-cell">
+          <h4 class="c-rose">Mobile</h4>
+          <p>Flutter/Dart (Riverpod, Freezed, Flame), Android Native (Java/Kotlin, CameraX)</p>
+        </div>
+        <div class="tech-cell">
+          <h4 class="c-amber">AI / ML</h4>
+          <p>LangChain, ChromaDB, Claude/GPT/Gemini, Whisper, GAN, Stable Diffusion, ComfyUI, YOLO, LightGBM, Optuna, SHAP</p>
+        </div>
+        <div class="tech-cell">
+          <h4 class="c-accent">Database</h4>
+          <p>PostgreSQL/PostGIS, MongoDB, MySQL/MariaDB, SQLite, Prisma, Redis, Firebase, ChromaDB</p>
+        </div>
+        <div class="tech-cell">
+          <h4 class="c-cyan">Infrastructure</h4>
+          <p>Docker, RunPod Serverless, Vultr, Terraform, Cloudflare R2, AWS S3, PM2, systemd, GitHub Actions</p>
+        </div>
+        <div class="tech-cell">
+          <h4 class="c-violet">Automation</h4>
+          <p>Playwright, Selenium Wire, DrissionPage, Appium, UI Automator2, Puppeteer, 2Captcha, MiTM Proxy</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="timeline">
+    <div class="section-header">
+      <div class="label reveal">History</div>
+      <h2 class="reveal d1">Timeline</h2>
+      <p class="reveal d2">2021년부터 지금까지</p>
+    </div>
+    <div class="timeline-container">
+      <div class="tl-item reveal d1">
+        <div class="tl-year">2025 ~</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+        <div class="tl-content">
+          <h4>PH PropertyVal, Picute SaaS, AI 이미지 앱, 한국어 학습</h4>
+          <p>부동산 GIS+AI 감정평가, 숏폼 미디어 SaaS, Flutter 앱 5종 출시, EdTech</p>
+        </div>
+      </div>
+      <div class="tl-item reveal d2">
+        <div class="tl-year">2024</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+        <div class="tl-content">
+          <h4>퀀트 트레이딩, 강남언니 에이전트, SNS 자동화</h4>
+          <p>바이낸스/업비트 ML 자동매매 프로덕션, 스포츠 베팅 풀스택, ComfyUI 서버리스</p>
+        </div>
+      </div>
+      <div class="tl-item reveal d3">
+        <div class="tl-year">2023</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+        <div class="tl-content">
+          <h4>COMPL B2B SaaS, 의료 CRM, Whisper, AI 에이전트</h4>
+          <p>병원 마케팅 MSA 7개 서비스, 클리닉 CRM 멀티테넌시, 달빛톡 메신저</p>
+        </div>
+      </div>
+      <div class="tl-item reveal d4">
+        <div class="tl-year">2022</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+        <div class="tl-content">
+          <h4>종토넷, 네이버 자동화, 마케팅 SEO</h4>
+          <p>주식 커뮤니티 C# 초기 개발, 카페 자동화 시스템 시작</p>
+        </div>
+      </div>
+      <div class="tl-item reveal d5">
+        <div class="tl-year">2021</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <h4>Android Native 앱 시리즈</h4>
+          <p>확대경, 거울, 속도측정, 파일정리, 오토클리커 &mdash; Java/Kotlin 앱 개발 시작</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="section-header">
+      <div class="label reveal">Workflow</div>
+      <h2 class="reveal d1">How We Build</h2>
+      <p class="reveal d2">AI와 사람이 함께하는 개발 프로세스</p>
+    </div>
+    <div class="process-container">
+      <div class="process-grid">
+        <div class="process-card reveal d1">
+          <div class="process-num">01</div>
+          <h3>기획 & 아키텍처</h3>
+          <p>비전을 분석하고, AI와 함께 최적의 아키텍처와 기술 스택을 설계합니다.</p>
+        </div>
+        <div class="process-card reveal d2">
+          <div class="process-num">02</div>
+          <h3>AI-Powered 개발</h3>
+          <p>Claude AI를 활용한 빠르고 정밀한 풀스택 개발. 코드 품질과 속도 모두 보장합니다.</p>
+        </div>
+        <div class="process-card reveal d3">
+          <div class="process-num">03</div>
+          <h3>배포 & 운영</h3>
+          <p>Docker/Vercel 자동 배포, CI/CD 파이프라인, SEO 최적화, 성능 모니터링까지.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-inner">
+      <div class="footer-logo">COMPL</div>
+      <div class="footer-text">AI-Powered Full-Stack Development Studio</div>
+      <div class="footer-text" style="color: var(--text-dim);">suntinnim@gmail.com</div>
+      <div class="footer-links">
+        <a href="https://github.com/cateyelow" target="_blank">GitHub</a>
+        <a href="https://traslate-one.vercel.app" target="_blank">MedTranslate</a>
+        <a href="https://captureform.vercel.app" target="_blank">Captureform</a>
+        <a href="https://callyak-71y7.vercel.app" target="_blank">CallyAK</a>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-copy">
+        Powered by <span>Claude AI</span> &middot; Deployed on Vercel
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Cursor glow follow ──
+    const glow = document.getElementById('cursor-glow');
+    let mx = 0, my = 0, gx = 0, gy = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    (function raf() {
+      gx += (mx - gx) * 0.08;
+      gy += (my - gy) * 0.08;
+      glow.style.left = gx + 'px';
+      glow.style.top = gy + 'px';
+      requestAnimationFrame(raf);
+    })();
+
+    // ── Header scroll ──
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 60), { passive: true });
+
+    // ── Animated counters ──
+    function animateCounters() {
+      document.querySelectorAll('.metric-value[data-target]').forEach(el => {
+        const target = +el.dataset.target;
+        const duration = 1800;
+        const start = performance.now();
+        function tick(now) {
+          const p = Math.min((now - start) / duration, 1);
+          const ease = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * ease) + (target >= 10 ? '' : '+');
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = target + (el.closest('.metric').querySelector('.metric-label').textContent.includes('+') ? '+' : '');
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    // ── Intersection Observer for reveal ──
+    let countersAnimated = false;
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          if (!countersAnimated && entry.target.closest('.hero')) {
+            countersAnimated = true;
+            animateCounters();
+          }
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal, .hero-content').forEach(el => obs.observe(el));
+
+    // Trigger hero immediately
+    setTimeout(() => {
+      document.querySelector('.hero-content')?.classList.add('visible');
+      if (!countersAnimated) { countersAnimated = true; animateCounters(); }
+    }, 300);
+
+    // ── Category filter ──
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.project-card').forEach(card => {
+          card.classList.toggle('hidden', f !== 'all' && !(card.dataset.category || '').includes(f));
+        });
+      });
+    });
+  </script>
+</body>
+</html>
